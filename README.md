@@ -11,7 +11,7 @@
 - [WSL 中的 Docker Engine 安装与配置](guides/docker-wsl.md)：本地容器环境的安装计划与验证步骤。
 - [SonarQube Cloud 与 VS Code 配置指南](guides/sonarqube-cloud.md)：自动分析与本地 IDE 连接的参考步骤。
 
-不同助手的版本分别维护；更新共同工作流程时，检查两个版本是否需要同步，同时保留各自的配置差异。skill 的入口是 `SKILL.md`，按需使用同目录下的参考资料、脚本或资源。
+新增或修改 skill 时，同时维护 Codex 和 Claude Code 两个版本，保持功能和规则一致，并保留各自的配置差异。skill 的入口是 `SKILL.md`，按需使用同目录下的参考资料、脚本或资源。
 
 ## 编写原则
 
