@@ -5,7 +5,7 @@
 ## 已确认的项目状态
 
 - FWM 和 TianVue 是独立 GitHub 仓库，也是两个独立的 SonarQube Cloud 私有项目；两者均已开启 GitHub 自动分析，2026-11-27 已显示分析结果。
-- 用户已在 VS Code 的 WSL 环境安装 SonarQube for IDE。2026-11-29 的 Connected Mode 面板显示：`family-wealth-manager` 绑定 FWM 云端项目，`.tianvue` 绑定 TianVue 云端项目。绑定已显示；实际规则同步与诊断一致性尚待验证。
+- 用户已在 VS Code 的 WSL 环境安装 SonarQube for IDE。2026-11-29 曾验证 FWM 和当时作为子模块的 `.tianvue` 分别显示了绑定；迁移为独立仓库后，需要重新确认独立 `tianvue` 文件夹的绑定。实际规则同步与诊断一致性尚待验证。
 - 当前使用 IDE 本地分析和 Cloud 自动分析，不配置本地 SonarQube Community Build 或 GitHub Actions。Docker 已另行安装，但不用于此方案。
 - Cloud Free 的私有项目共享代码行数额度；同一项目重复分析不按次数累计。额度和套餐条款以 [SonarQube 套餐文档](https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans)为准。
 
@@ -23,7 +23,7 @@
 1. 在运行项目的 VS Code 环境安装 **SonarQube for IDE**；本机使用 WSL 时，确认扩展可在对应的远程环境运行。
 2. 在 **SonarQube Setup → Connected Mode** 中创建 SonarQube Cloud 连接，按照向导完成认证。认证信息由用户自行输入和保存，不要粘贴到聊天或项目文件。
 3. 在连接下选择 **Add Project Binding**，将本地工作区文件夹绑定到对应 Cloud 项目。检查项目名称和本地路径，不将 FWM 根目录绑定到 TianVue。
-4. 如果同时打开 FWM 和它的 `.tianvue` 子模块，可使用 **File → Add Folder to Workspace…**，将 `.tianvue` 作为另一个工作区文件夹；添加绑定时分别选择本地文件夹和云端项目。
+4. 如果同时打开独立的 FWM 和 TianVue 仓库，可使用 **File → Add Folder to Workspace…**，将各自的文件夹加入多根工作区；添加绑定时分别选择本地文件夹和云端项目。子模块场景也应区分其文件夹和主项目。
 5. 在 Connected Mode 面板核对两个项目各自的绑定与错误状态。可使用 **File → Save Workspace As…** 保存多根工作区；是否提交工作区配置按项目需要决定，不能包含 Token。
 
 IDE 连接模式会尝试同步云端质量配置和部分设置，但不保证 IDE 与云端结果完全相同；参见 [Connected Mode 配置](https://docs.sonarsource.com/sonarqube-for-vs-code/connect-your-ide/setup)。
