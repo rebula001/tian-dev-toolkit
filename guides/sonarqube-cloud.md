@@ -16,7 +16,7 @@
 3. 在项目 **Administration → Analysis Method** 确认 **Automatic analysis** 已开启。符合条件的 GitHub 仓库可以自动分析默认分支及 PR，无需配置 GitHub Actions。[自动分析说明](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github)
 4. 查看项目分析状态和问题列表，先确认扫描范围，不为消除警告而盲目排除文件。源码与测试代码的分类、默认范围及忽略规则需要通过实际分析结果和扫描上下文核对。
 
-当前 TianVue 的 `src/` 和 `e2e/` 均出现在分析列表；扫描上下文显示 `sonar.sources=.`，未看到 `sonar.tests`，但尚不能仅据此确定每个测试文件的分类。不要仅用源码排除规则移除测试文件，以免它们不再接受分析。FWM 的范围和两个项目的测试分类仍待核实。
+2026-11-30 两个项目均已将自动化测试迁入 `tests/unit/` 和 `tests/e2e/`（FWM 位于 `fwm-dev/tests/`）；各仓库的 `.sonarcloud.properties` 分别指定源码和测试范围。用户提供的自动分析 Scanner Context 显示两个项目均读取了 `sonar.tests`，FWM 还从源码范围排除了测试目录。随后两项目的私有代码行数均下降；这些证据支持配置已被读取，但不单独证明每个文件的最终分类，必要时通过分析结果进一步核查。
 
 ## 连接 VS Code 与 Cloud
 
@@ -62,7 +62,7 @@ npm run sonarqube:report
 
 报告包含项目、分析时间和提交标识、六类指标及质量门禁，并按质量分类列出开放或已确认问题、待审安全热点和重复代码位置。无数据指标为 `null`；同一问题可能影响多个质量类别，同一重复组可能按文件重复出现。截图所示评分取 Cloud 的标准评分指标，问题数量取软件质量指标，两者可能因 Cloud 统计模式不同而不能直接比较。脚本显示 Cloud 分析版本，但尚未自动验证它是否为 GitHub 最新提交，使用前需自行核对。
 
-用户可用 `SONAR_TOKEN` 临时覆盖文件中的 Token；设置了环境变量时它优先。2026-11-30 已在隔离临时目录对 FWM 和 TianVue 的 Cloud 进行只读联通和报告验证，未写入真实项目的报告目录；完整用户操作仍待验收。模拟测试可在 tian-dev-toolkit 根目录执行 `node --test scripts/sonarqube-report/sonarqube-report.test.mjs`。
+用户可用 `SONAR_TOKEN` 临时覆盖文件中的 Token；设置了环境变量时它优先。2026-11-30 用户已在两个项目中实际运行报告命令；生成的报告分别与当时推送的提交核对一致。模拟测试可在 tian-dev-toolkit 根目录执行 `node --test scripts/sonarqube-report/sonarqube-report.test.mjs`。
 
 ## 日常验证与限制
 
