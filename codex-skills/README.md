@@ -27,6 +27,6 @@ skill 目录使用小写英文、数字及连字符；`SKILL.md` 的 YAML frontm
 
 ## 在项目中引用
 
-主项目可以将本仓库作为子模块放在 `.ai-skills/` 等路径，再根据项目及 Codex 的配置方式选择所需 skill，例如 `.ai-skills/codex-skills/git-commit/`。**加入子模块不等于 skill 已自动安装或可被 Codex 自动发现**；应根据当前环境的 skill 配置和项目规则确认实际可用方式。
+将独立的 `tian-dev-toolkit` 仓库加入同一个 workspace，并按项目规则配置需要的 Codex skills。**加入 workspace 不代表 skill 已自动安装或启用**；按实际环境确认可用方式。
 
 如果维护 Codex 和 Claude Code 的同名版本，更新后核对共同流程，同时保留各自的元数据和调用方式。模板可作为起点，但不必为简单 skill 创建没有用途的文件。

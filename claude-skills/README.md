@@ -27,6 +27,6 @@ skill 目录使用小写英文、数字及连字符。入口 `SKILL.md` 可通�
 
 Claude Code 可从项目的 `.claude/skills/<skill-name>/SKILL.md` 或用户目录 `~/.claude/skills/<skill-name>/SKILL.md` 等位置发现 skill；可用 skill 也可通过 `/skill-name` 调用。具体发现规则和配置方式以 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)为准。
 
-将本仓库作为 `.ai-skills/` 子模块后，`.ai-skills/claude-skills/` 只是共享文件路径，**不意味着 Claude Code 会自动发现或启用其中的 skills**。按当前环境和项目规则配置所需的引用或安装方式，避免重复维护副本。
+将独立的 `tian-dev-toolkit` 仓库加入同一个 workspace，并按项目规则配置需要的 Claude Code skills。**加入 workspace 不代表 skill 已自动安装或启用**；按实际环境确认可用方式。
 
 如果维护 Claude Code 和 Codex 的同名版本，更新后核对共同流程，同时保留各自的 frontmatter 和调用方式。
