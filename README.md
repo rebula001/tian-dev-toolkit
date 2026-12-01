@@ -10,7 +10,8 @@
 - [GitHub 个人私有仓库配置指南](guides/github-repository.md)：跨项目复用的默认配置参考。
 - [WSL 中的 Docker Engine 安装与配置](guides/docker-wsl.md)：本地容器环境的安装计划与验证步骤。
 - [SonarQube Cloud 与 VS Code 配置指南](guides/sonarqube-cloud.md)：自动分析与本地 IDE 连接的参考步骤。
-- [SonarQube 报告程序](scripts/sonarqube-report/sonarqube-report.mjs)：供各项目读取 Cloud 结果并生成本地报告；用法和限制见配置指南。
+- [SonarQube 报告程序](scripts/sonarqube-report/README.md)：供各项目读取 Cloud 结果并生成本地报告。
+- [国际化检查程序](scripts/i18n-check/README.md)：按项目配置核对翻译文件与源码引用。
 
 新增或修改 skill 时，同时维护 Codex 和 Claude Code 两个版本，保持功能和规则一致，并保留各自的配置差异。skill 的入口是 `SKILL.md`，按需使用同目录下的参考资料、脚本或资源。
 
