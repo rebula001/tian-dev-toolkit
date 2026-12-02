@@ -15,6 +15,14 @@
 - 开发文件名及代码标识符使用英语，遵守语言和工具约定；外部接口、第三方 API 和文件格式要求的固定名称保持原样。
 - 新增或修改的代码注释使用中文；支持注释的代码文件开头说明用途和关系。函数、方法或事件处理的用途和约束不明显时补充说明；修改代码或页面时检查并更新相关注释。数据文件保持格式有效。
 
+## 组件文档与 API
+
+- 组件开发过程中不强制创建 `_docs_/`；开发者明确要求时可提前创建。通常组件开发完成后，再根据已实现功能编写组件文档。
+- 组件文档放在组件目录的 `_docs_/`：`_feature_/` 说明功能与用法，`_api_/` 保存 Markdown API 文档，`_examples_/` 按需提供补充示例，文档入口使用 `<组件名>DocsView.vue`。完整组件文档应包含 Feature 和 API；编写过程中允许暂缺，不创建空目录或空标签。已有组件按任务逐步整理。
+- Feature 可以组合说明、代码和实际效果；Examples 用于补充展示或验证。示例使用虚构数据；组件实现、示例和自动化测试各司其职。发布时单独验证文档和示例是否包含在产物中，不假定目录会自动打包。
+- API 文档仅说明已实现且有内容的 Props、Emits、Slots、Events、Interfaces 和 Types，不为不存在、尚未实现或内容为空的分类编写说明；按适用情况列出名称、类型、默认值和行为。子组件按实际公开接口分组。
+- API 文档聚焦接口及必要的行为和限制；能用表格清楚表达的内容优先使用表格，不放源代码或使用示例，示例放入 Feature。多语言版本的结构和内容保持一致，不预先承诺尚未实现或发布的接口。
+
 ## 测试目录
 
 - 自动化测试统一放在项目包根目录的 `tests/`（例如 FWM 的 `fwm-dev/tests/`、TianVue 的 `tests/`）：单元及组件测试放入 `tests/unit/`，端到端浏览器测试放入 `tests/e2e/`；按模块或功能分组，测试辅助文件和虚构数据放在相应测试范围内。
@@ -65,7 +73,9 @@
 {
   "common": { "save": "Save", "cancel": "Cancel" },
   "layout": { "toolbar": { "file": "File" } },
-  "database": { "table": { "name": "Table name", "infos": { "created": "Table created" } } },
+  "database": {
+    "table": { "name": "Table name", "infos": { "created": "Table created" } }
+  },
   "messages": { "connectionFailed": "Connection failed" }
 }
 ```
