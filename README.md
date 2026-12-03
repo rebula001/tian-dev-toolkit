@@ -7,6 +7,7 @@
 - [Codex skills](codex-skills/README.md)
 - [Claude Code skills](claude-skills/README.md)
 - [标准工作时段流程](workflows/work-session.md)：由各项目的协作入口明确引用，并在各自仓库维护任务记录。
+- [参考资源清单](guides/useful-resources.md)：记录值得按需重新查看的外部 skills、工具和文档，不代表自动启用。
 - [GitHub 个人私有仓库配置指南](guides/github-repository.md)：跨项目复用的默认配置参考。
 - [WSL 中的 Docker Engine 安装与配置](guides/docker-wsl.md)：本地容器环境的安装计划与验证步骤。
 - [SonarQube Cloud 与 VS Code 配置指南](guides/sonarqube-cloud.md)：自动分析与本地 IDE 连接的参考步骤。
