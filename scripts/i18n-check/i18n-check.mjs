@@ -2,7 +2,7 @@
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { findImportedCandidates } from './i18n-finite.mjs';
+import { findBoundOptionsCandidates, findImportedCandidates } from './i18n-finite.mjs';
 import { findDynamicReferences, matchesDynamicPattern, findMetadataCandidates, findReferenceCandidates, findReferenceMetadataField, findLiteralArrayCandidates } from './i18n-dynamic.mjs';
 
 const sourceExtensions = new Set(['.vue', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
@@ -249,7 +249,7 @@ export async function inspect(project) {
   const patterns = references.flatMap((reference) => reference.patterns);
   const finiteArrays = patterns.flatMap((pattern) => {
     const source = sources.find((item) => item.file === pattern.file);
-    const candidates = source ? findLiteralArrayCandidates(source.text, pattern) : null;
+    const candidates = source ? (findLiteralArrayCandidates(source.text, pattern) ?? findBoundOptionsCandidates(source.text, pattern)) : null;
     if (!candidates) return [];
     return [{ file: pattern.file, line: pattern.line, candidates, missing: candidates.filter((key) => !base.has(key)) }];
   });
@@ -291,51 +291,70 @@ export async function inspect(project) {
   };
 }
 
+// 使用绝对路径与行号，确保不同执行目录下均可定位源码。
+export function formatLocation(root, file, line) {
+  return `${path.resolve(root, file)}:${line}`;
+}
+
 // 合并来源和候选相同的调用，保留每个调用位置。
-function groupImportedCandidates(items) {
+function groupImportedCandidates(items, root) {
   const groups = new Map();
   for (const item of items) {
     const key = JSON.stringify([item.source, item.candidates, item.missing]);
     const group = groups.get(key) ?? { ...item, locations: [] };
-    group.locations.push(`${item.file}:${item.line}`);
+    group.locations.push(formatLocation(root, item.file, item.line));
     groups.set(key, group);
   }
   return [...groups.values()];
 }
 
+// 统计仅作为人工复核的线索，已有候选不表示引用已被证明。
+export function summarizeHints(result) {
+  const candidates = new Set([...result.finiteArrays, ...result.importedCandidates].flatMap((item) => item.candidates));
+  const grouped = result.possibleDynamic.filter((key) => candidates.has(key)).length;
+  const withCandidates = result.unresolved.filter((item) => item.candidates.length > 0).length;
+  return { grouped, ungrouped: result.possibleDynamic.length - grouped, withCandidates, withoutCandidates: result.unresolved.length - withCandidates };
+}
+
 // 分组输出动态引用和其他待确认项。
-function printHints(result) {
+function printHints(result, root) {
   const shownCandidates = new Set([...result.finiteArrays, ...result.importedCandidates].flatMap((item) => item.candidates));
   const groups = [
     [
       '动态引用模式（可能匹配，不代表确定使用）',
-      result.patterns.map((pattern) => `${pattern.file}:${pattern.line} ${pattern.prefix}{…}${pattern.suffix}`),
+      result.patterns.map((pattern) => `${formatLocation(root, pattern.file, pattern.line)} ${pattern.prefix}{…}${pattern.suffix}`),
       '处'
     ],
     ['其他可能由动态模式使用（需人工确认）', result.possibleDynamic.filter((key) => !shownCandidates.has(key)), '项'],
     [
       '固定数组候选（需人工确认）',
-      result.finiteArrays.map((item) => `${item.file}:${item.line} → ${item.candidates.join(', ')}；默认语言缺少：${item.missing.join(', ') || '无'}`),
+      result.finiteArrays.map((item) => `${formatLocation(root, item.file, item.line)} → ${item.candidates.join(', ')}；默认语言缺少：${item.missing.join(', ') || '无'}`),
       '处'
     ],
     [
       '导入数据候选（需人工确认）',
-      groupImportedCandidates(result.importedCandidates).map((item) => `${item.locations.join(', ')} ← ${item.source}；候选：${item.candidates.join(', ')}；默认语言缺少：${item.missing.join(', ') || '无'}`),
+      groupImportedCandidates(result.importedCandidates, root).map((item) => `${item.locations.join(', ')} ← ${path.resolve(root, item.source)}；候选：${item.candidates.join(', ')}；默认语言缺少：${item.missing.join(', ') || '无'}`),
       '处'
     ],
     [
       '路由元数据动态调用（候选值需人工确认）',
       result.metadata.map(
-        (reference) => `${reference.file}:${reference.line} route.meta.${reference.field} → ${reference.candidates.join(', ') || '未发现静态候选'}`
+        (reference) => `${formatLocation(root, reference.file, reference.line)} route.meta.${reference.field} → ${reference.candidates.join(', ') || '未发现静态候选'}`
       ),
       '处'
     ],
     [
-      '无法推断的调用（需人工确认）',
-      result.unresolved.map((reference) => {
-        const candidates = reference.candidates.length ? ` → 候选：${reference.candidates.join(', ')}` : '';
-        return `${reference.file}:${reference.line}${candidates}`;
-      }),
+      '无法推断的调用：有候选但需确认',
+      result.unresolved.filter((reference) => reference.candidates.length).map((reference) =>
+        `${formatLocation(root, reference.file, reference.line)} → 候选：${reference.candidates.join(', ')}`
+      ),
+      '处'
+    ],
+    [
+      '无法推断的调用：未找到候选，需人工确认',
+      result.unresolved.filter((reference) => !reference.candidates.length).map((reference) =>
+        formatLocation(root, reference.file, reference.line)
+      ),
       '处'
     ],
     ['未发现引用（需人工确认）', result.uncertain, '项']
@@ -350,14 +369,16 @@ function printHints(result) {
 // 输出扫描范围、确定错误以及需要人工复核的项目。
 async function main() {
   try {
-    const result = await inspect(process.argv[2] ?? process.cwd());
+    const root = await realpath(process.argv[2] ?? process.cwd());
+    const result = await inspect(root);
     console.log(`翻译目录：${result.config.locales}（${result.localeCount} 种语言）`);
     console.log(`扫描目录：${result.config.sources.join(', ')}（${result.fileCount} 个源码文件）`);
     for (const error of result.errors) console.error(`错误：${error}`);
-    printHints(result);
+    printHints(result, root);
     for (const group of result.duplicateValues) console.log(`相同翻译值（可合理重复）：${group.locale} ${group.keys.join(', ')}`);
+    const summary = summarizeHints(result);
     console.log(
-      `检查结束：${result.errors.length} 项错误，${result.uncertain.length} 项未发现引用，${result.possibleDynamic.length} 项可能动态使用（含已分组候选），${result.unresolved.length} 处无法推断，${result.metadata.length} 处路由元数据需确认，${result.duplicateValues.length} 组相同翻译值。`
+      `检查结束：${result.errors.length} 项错误，${result.uncertain.length} 项未发现引用，${result.possibleDynamic.length} 项可能动态使用（已有候选 ${summary.grouped} 项，未分组 ${summary.ungrouped} 项），${result.unresolved.length} 处无法推断（有候选 ${summary.withCandidates} 处，无候选 ${summary.withoutCandidates} 处），${result.metadata.length} 处路由元数据需确认，${result.duplicateValues.length} 组相同翻译值。`
     );
     if (result.errors.length) process.exitCode = 1;
   } catch (error) {

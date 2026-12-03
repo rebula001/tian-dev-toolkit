@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { findDuplicateKeys, inspect, parseConfig, placeholders } from './i18n-check.mjs';
+import { findDuplicateKeys, formatLocation, inspect, parseConfig, placeholders, summarizeHints } from './i18n-check.mjs';
+import { findBoundOptionsCandidates } from './i18n-finite.mjs';
 import { findDynamicReferences, matchesDynamicPattern, findMetadataCandidates, findReferenceCandidates, findReferenceMetadataField, findLiteralArrayCandidates } from './i18n-dynamic.mjs';
 
 test('发现同级重复键，同时允许不同对象使用相同键名', () => {
@@ -283,4 +284,31 @@ test('固定数组识别拒绝异常字符串及大量空白输入', async () =>
     const values = { file: 'src/values.ts', text: `export const colors = ${array};` };
     assert.equal(findImportedCandidates(view, pattern, [view, values]), null);
   }
+});
+
+// 输出文件位置不依赖命令执行目录。
+test('将项目相对路径转换为带行号的绝对路径', () => {
+  assert.equal(formatLocation('/projects/fwm', 'fwm-dev/src/App.vue', 29), '/projects/fwm/fwm-dev/src/App.vue:29');
+});
+
+// 只从明确绑定的简单固定选项推断候选，拒绝动态选项。
+test('从选择器绑定提取动态翻译的固定候选', () => {
+  const source = `const types = computed(() => ['text', 'number'].map((value) => ({ value })));
+const selectedType = ref('text');
+const label = t(\`type.\${selectedType.value}Description\`);
+<Listbox v-model="selectedType" :options="types" />`;
+  const pattern = findDynamicReferences(source, 'test.vue').patterns[0];
+  assert.deepEqual(findBoundOptionsCandidates(source, pattern), ['type.textDescription', 'type.numberDescription']);
+  assert.equal(findBoundOptionsCandidates(source.replace("'number'", 'other'), pattern), null);
+});
+
+// 只统计动态匹配键中的候选，重复候选不重复计数。
+test('将动态键和无法推断调用按候选情况分类', () => {
+  const summary = summarizeHints({
+    possibleDynamic: ['a.x', 'a.y', 'a.z'],
+    finiteArrays: [{ candidates: ['a.x', 'a.extra'] }],
+    importedCandidates: [{ candidates: ['a.x', 'a.y'] }],
+    unresolved: [{ candidates: ['a.x'] }, { candidates: [] }]
+  });
+  assert.deepEqual(summary, { grouped: 2, ungrouped: 1, withCandidates: 1, withoutCandidates: 1 });
 });

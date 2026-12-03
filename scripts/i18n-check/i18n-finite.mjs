@@ -60,3 +60,30 @@ export function findImportedCandidates(source, pattern, sources) {
   if (!values?.length) return null;
   return { source: target.file, candidates: values.map((value) => `${pattern.prefix}${value}${pattern.suffix}`) };
 }
+
+// 从同一文件的简单选择器绑定中提取固定选项；结果仍须人工确认。
+export function findBoundOptionsCandidates(source, pattern) {
+  const lines = source.split('\n');
+  const line = lines[pattern.line - 1] ?? '';
+  const call = line.slice((pattern.column ?? 1) - 1);
+  const match = /\$\{([A-Za-z_$][\w$]*)(?:\.value)?\}/.exec(call);
+  if (!match) return null;
+  const variable = match[1];
+  const tags = source.match(/<Listbox\b[^>]*>/g) ?? [];
+  const matching = tags.filter((tag) => tag.includes(`v-model="${variable}"`));
+  if (matching.length !== 1) return null;
+  const options = /:options="([A-Za-z_$][\w$]*)"/.exec(matching[0])?.[1];
+  if (!options) return null;
+  const declaration = `const ${options} = computed(() =>`;
+  const start = source.indexOf(declaration);
+  if (start < 0 || source.includes(declaration, start + 1)) return null;
+  const definition = source.slice(start + declaration.length).trimStart();
+  if (!definition.startsWith('[')) return null;
+  const end = definition.indexOf(']');
+  if (end < 0) return null;
+  const parts = definition.slice(1, end).split(',').map((part) => part.trim());
+  if (parts.at(-1) === '') parts.pop();
+  const values = parts.map((part) => /^(['"])([\w-]+)\1$/.exec(part)?.[2]);
+  if (!values.length || values.includes(undefined)) return null;
+  return [...new Set(values.map((value) => `${pattern.prefix}${value}${pattern.suffix}`))];
+}
