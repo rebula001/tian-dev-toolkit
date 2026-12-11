@@ -31,3 +31,9 @@
 先将本仓库克隆到可访问的位置，然后在 VS Code 中选择 **File → Add Folder to Workspace…**，加入 `tian-dev-toolkit` 并保存 workspace。各项目的协作入口应明确说明共享规则位置及关联的 skills；加入 workspace 不代表自动发现或启用所有 skills。路径随本地目录变化，调用公共程序时应按实际位置配置，不要假定所有电脑的路径一致。
 
 workspace 只是协作方式，不会自动安装依赖或固定共享仓库的 Git 版本；项目需要时分别检查其依赖、仓库版本和工作区状态。
+
+## 本仓库的开发协作记录
+
+本仓库以 `.harness/` 作为[共享工作流程](workflows/work-session.md)中的记录根目录，通用 `docs/modules/` 和 `docs/tasks/` 分别对应 `.harness/modules/` 和 `.harness/tasks/`。从[任务入口](.harness/tasks/README.md)读取当前模块任务、历史核对和[时间总表](.harness/tasks/time-log.md)。
+
+`rules/`、`workflows/`、`guides/`、`scripts/` 及两套 skill 目录继续保存供其他项目使用的共享内容；`.harness/` 保存维护本仓库自身的任务和工作记录。采用本仓库资源不代表自动启用所有 skills。
