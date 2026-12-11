@@ -5,7 +5,7 @@
 ## Skills
 
 - [dependabot-pr-review](dependabot-pr-review/SKILL.md)：检查和验证 Dependabot 更新 PR。
-- [git-commit](git-commit/SKILL.md)：普通提交、分类提交和子模块提交。
+- [git-commit](git-commit/SKILL.md)：准备普通、分类或子模块提交方案，确认后提交并推送。
 - [plan](plan/SKILL.md)：任务规划。
 - [release-versioning](release-versioning/SKILL.md)：版本与发布规划。
 - [vite-vue-primevue-setup](vite-vue-primevue-setup/SKILL.md)：配置前端开发环境。

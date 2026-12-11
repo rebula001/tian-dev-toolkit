@@ -1,7 +1,7 @@
 interface:
-  display_name: "Git Commit"
-  short_description: "Draft and confirm Conventional Commits"
-  default_prompt: "Use $git-commit to inspect my changes, draft an English Conventional Commit message, and wait for my approval before committing."
+  display_name: 'Git Commit'
+  short_description: 'Plan, confirm, commit and push changes'
+  default_prompt: 'Use $git-commit to inspect my changes, show an English commit and push plan, then commit and push after I confirm.'
 
 policy:
   allow_implicit_invocation: true
