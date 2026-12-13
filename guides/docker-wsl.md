@@ -11,13 +11,13 @@
 
 ## 安装前检查
 
-在 Windows PowerShell 中确认发行版及 WSL 版本：
+在 PowerShell 7 中确认发行版及 WSL 版本：
 
 ```powershell
 wsl --list --verbose
 ```
 
-接下来的命令是 Linux 命令，**不要直接在 Windows PowerShell 中运行**。先打开 `UbuntuD` 的 WSL 终端；如果当前在 PowerShell，可先运行 `wsl -d UbuntuD`。然后在 WSL 中逐行执行以下只读检查；也可以一次复制全部四行：
+接下来的命令是 Linux 命令，**不要直接在 PowerShell 7 中运行**。先打开 `UbuntuD` 的 WSL 终端；如果当前在 PowerShell，可先运行 `wsl -d UbuntuD`。然后在 WSL 中逐行执行以下只读检查；也可以一次复制全部四行：
 
 ```bash
 cat /etc/os-release
@@ -30,7 +30,7 @@ dpkg-query -W docker.io docker-ce docker-ce-cli containerd containerd.io runc 2>
 
 ## 通过官方 APT 源安装
 
-以下命令由用户在目标发行版的 root 终端执行。没有配置 sudo 时，可从 Windows PowerShell 进入：
+以下命令由用户在目标发行版的 root 终端执行。没有配置 sudo 时，可从 PowerShell 7 进入：
 
 ```powershell
 wsl -d UbuntuD -u root
@@ -97,7 +97,7 @@ docker run --rm hello-world
 
 先保存文件并停止开发任务。`wsl --shutdown` 会关闭所有 WSL 发行版及其中运行的进程；当前 VS Code 远程连接也可能中断。
 
-以下 `wsl` 命令必须在 Windows PowerShell 中执行，不要在 Linux 终端输入，也不要按提示安装 Linux 的 `wsl` 软件包。如果当前提示符为 `root@TW:...#` 或 `o_o@TW:...$`，先执行 `exit` 退出该 WSL 终端；确认回到类似 `PS C:\Users\TW-OMEN>` 的 PowerShell 提示符后执行：
+以下 `wsl` 命令必须在 PowerShell 7 中执行，不要在 Linux 终端输入，也不要按提示安装 Linux 的 `wsl` 软件包。如果当前提示符为 `root@TW:...#` 或 `o_o@TW:...$`，先执行 `exit` 退出该 WSL 终端；确认回到类似 `PS C:\Users\TW-OMEN>` 的 PowerShell 提示符后执行：
 
 ```powershell
 wsl --shutdown
