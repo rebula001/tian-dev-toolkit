@@ -2,11 +2,21 @@
 
 本仓库维护可在不同项目中复用的 AI skills、工作流程、协作规则、指南和公共程序：
 
-- [Markdown 书写规则](rules/markdown.md)：由项目明确采用，统一 Markdown 文档和示例的写法。
-- [共享开发规则](rules/development.md)：供明确引用的项目复用通用开发约定。
+项目缘起、痛点和目标见[项目背景与目标](.harness/project-overview.md)。
+
+## 项目 Harness 模板与共享资源
+
+TDT 维护新项目可复用的 Harness 模板和参考资料。项目按实际需要采用模板，并在自己的仓库维护协作入口、项目背景、任务和时段记录。需要引用 TDT 的共享资源时，按[读取顺序](workflows/work-session.md#读取共享规则)优先使用本地文件。
+
+- [项目 Harness 模板库与使用说明](templates/harness/README.md)供 Agent 在新项目建立协作入口、项目文档和任务记录。
+- [公共 Harness 入口](shared-harness/README.md)集中列出工作时段流程、Markdown 规则和 Git 提交 Skill 的使用时机。
+- [项目背景与目标模板](templates/project-overview.md)帮助各项目用统一结构说明项目缘起、痛点和目标。
+- [共享软件开发规则](rules/software-development.md)适用于应用、组件库等软件项目。[Markdown 书写规则](rules/markdown.md)适用于所有项目的 Harness。
+
+## Skills、指南与公共程序
+
 - [Codex skills](codex-skills/README.md)
 - [Claude Code skills](claude-skills/README.md)
-- [标准工作时段流程](workflows/work-session.md)：由各项目的协作入口明确引用，并在各自仓库维护任务记录。
 - [参考资源清单](guides/useful-resources.md)：记录值得按需重新查看的外部 skills、工具和文档，不代表自动启用。
 - [GitHub 个人私有仓库配置指南](guides/github-repository.md)：跨项目复用的默认配置参考。
 - [WSL 中的 Docker Engine 安装与配置](guides/docker-wsl.md)：本地容器环境的安装计划与验证步骤。
