@@ -10,7 +10,7 @@ TDT 维护新项目可复用的 Harness 模板和参考资料。项目按实际�
 
 - [项目 Harness 模板库与使用说明](templates/harness/README.md)供 Agent 在新项目建立协作入口、项目文档和任务记录。
 - [公共 Harness 入口](shared-harness/README.md)集中列出工作时段流程、Markdown 规则和 Git 提交 Skill 的使用时机。
-- [项目背景与目标模板](templates/project-overview.md)帮助各项目用统一结构说明项目缘起、痛点和目标。
+- [项目背景与目标模板](templates/harness/.harness/project-overview.md)帮助各项目用统一结构说明项目缘起、痛点和目标。
 - [共享软件开发规则](rules/software-development.md)适用于应用、组件库等软件项目。[Markdown 书写规则](rules/markdown.md)适用于所有项目的 Harness。
 
 ## Skills、指南与公共程序
@@ -44,6 +44,6 @@ workspace 只是协作方式，不会自动安装依赖或固定共享仓库的 
 
 ## 本仓库的开发协作记录
 
-本仓库以 `.harness/` 作为[共享工作流程](workflows/work-session.md)中的记录根目录，通用 `docs/modules/` 和 `docs/tasks/` 分别对应 `.harness/modules/` 和 `.harness/tasks/`。从[任务入口](.harness/tasks/README.md)读取当前模块任务、历史核对和[时间总表](.harness/tasks/time-log.md)。
+本仓库按[共享工作流程](workflows/work-session.md)在 `.harness/` 记录工作。从[任务入口](.harness/tasks/README.md)进入当前模块、时段与交接、[时间总表](.harness/tasks/time-log.md)及[验证约定](.harness/verification.md)。
 
 `rules/`、`workflows/`、`guides/`、`scripts/` 及两套 skill 目录继续保存供其他项目使用的共享内容；`.harness/` 保存维护本仓库自身的任务和工作记录。采用本仓库资源不代表自动启用所有 skills。
