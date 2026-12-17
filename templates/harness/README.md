@@ -8,32 +8,47 @@
 
 ## 按顺序构建
 
-1. **核对目标仓库。** 查看根目录、现有协作入口、工作区改动和项目资料。已有 Harness 时，原地补齐缺项，保留有效规则、编号和历史记录。
-2. **建立入口和记录。** 在目标仓库根目录建立或补充 `AGENTS.md`，使用 `.harness/` 保存项目记录。采用下表中适用的模板，将文件放在对应位置。
+1. **核对目标仓库。** 查看根目录、现有协作入口、工作区改动和项目资料。已有 Harness 时，先按[迁移已有 Harness](#迁移已有-harness)识别等价文档，再补齐缺项。
+2. **建立入口和记录。** 在目标仓库根目录建立或补充 `AGENTS.md`，使用 `.harness/` 保存项目记录。采用下表中适用的模板，将文件放在对应位置。软件项目另见[软件项目如何选用](#软件项目如何选用)。
 3. **填写可核实的信息。** 每个项目都创建或补齐项目概览，并按[填写项目背景与目标](#填写项目背景与目标)与用户确认五项问题。其他项目资料根据已核实的信息填写，影响实质决定的缺口再向用户确认。
 4. **接入公共 Harness。** 读取 [TDT 公共 Harness](../../shared-harness/README.md)，把通用工作流程、Markdown 规则和 Codex Git 提交 Skill 的引用及使用时机写入项目的 `AGENTS.md`。应用、组件库等软件项目同时引用共享软件开发规则。按公共入口指引记录本地位置与 GitHub 回退方式。
-5. **接通任务和交接。** 从任务索引能进入模块、进行中时段或最近交接。模块维护当前决定与任务状态，时段文档保存当时的工作与证据。开始处理具体议题或任务时建立或恢复时段，按工作流登记工时。
+5. **接通任务和交接。** 任务入口链接远期待办和已存在的项目通用、模块、时段及工时文档。相关文件暂无时填写「暂无」，开始记录时再补链接。模块维护当前决定与任务状态，时段文档保存当时的工作与证据。开始处理具体议题或任务时建立或恢复时段，按工作流登记工时。
 6. **交付前检查。** 确认入口和链接可用，任务编号与索引一致，文档中的命令和执行目录对应项目实际配置，工时表连续。按适用的项目约定检查格式，只修本次范围内的文件。报告已采用的文件和仍待补充的事实。
+
+## 迁移已有 Harness
+
+1. 核对现有内容和链接。功能相同的旧文档迁到统一路径，例如将 `.harness/product.md` 迁到 `.harness/project-overview.md`，将 `.harness/modules/project.md` 迁到 `.harness/modules/general.md`。统一路径已有文件时，先核对两份内容，将仍有效的资料归并到同一份文档。
+2. 保留项目已有约定、任务编号、验收证据和时段快照。更新协作入口、任务索引和交接里的路径。历史记录引用旧路径时，可以只更新链接目标，保留当时的内容与状态。
+3. 按选用表补齐缺项。交付前检查新入口能读到迁移后的文档，并确认现有任务和交接仍能按原编号查找。
 
 ## 模板目录和选用条件
 
-| 模板                                                    | 目标位置                                     | 何时采用                                                           |
-| ------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
-| [协作入口](AGENTS.md)                                   | 根目录 `AGENTS.md`                           | 所有项目，按实际环境填写入口、权限与决策边界                       |
-| [项目背景与目标](.harness/project-overview.md)          | `.harness/project-overview.md`               | 每个项目必备。已有资料用来填写或补齐这份概览                       |
-| [开发规则](.harness/development-rules.md)               | `.harness/development-rules.md`              | 记录项目特有的开发、设计或维护约定                                 |
-| [技术基线](.harness/technology.md)                      | `.harness/technology.md`                     | 需要记录运行环境、框架、构建、发布方式或工具链时                   |
-| [验证约定](.harness/verification.md)                    | `.harness/verification.md`                   | 记录检查命令、验收方式与证据要求                                   |
-| [依赖许可](.harness/dependency-licenses.md)             | `.harness/dependency-licenses.md`            | 引入或发行依赖、字体、图标、素材等资源时                           |
-| [项目工程](.harness/modules/project.md)                 | `.harness/modules/project.md`                | 维护公共工程任务和跨模块决定                                       |
-| [模块文档](.harness/modules/module-template.md)         | `.harness/modules/<模块名>.md`               | 每个有明确职责的模块单独采用一份。布局、文档浏览器和组件可各有模块 |
-| [审阅记录](.harness/audits/audit-template.md)           | `.harness/audits/<日期>-<主题>.md`           | 需要保存依赖、许可、架构、通知等专项盘点时                         |
-| [任务入口](.harness/tasks/README.md)                    | `.harness/tasks/README.md`                   | 索引任务编号、模块、活动时段和交接                                 |
-| [远期待办](.harness/tasks/pending-tasks.md)             | `.harness/tasks/pending-tasks.md`            | 记录尚未展开的项目目标                                             |
-| [时段文档](.harness/tasks/sessions/session-template.md) | `.harness/tasks/sessions/YYYY-MM-DD_序号.md` | 记录当前讨论与任务，收尾时留下完整交接                             |
-| [工时总表](.harness/tasks/time-log.md)                  | `.harness/tasks/time-log.md`                 | 采用时段记录的项目使用，初始累计为零                               |
+按项目实际工作选列。应用、组件库和工具库都归入软件开发。财务工作包括记账、对账和凭证整理。开发财务软件时使用「软件」列。
+
+| 模板                                                    | 路径                                                                                          | 通用           | 软件           | 设计           | 财务           | 用途                                                             |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------- | -------------- | -------------- | -------------- | ---------------------------------------------------------------- |
+| [协作入口](AGENTS.md)                                   | 根目录 `AGENTS.md`                                                                            | 必选           | 必选           | 必选           | 必选           | 说明协作入口、权限与决策边界                                     |
+| [项目概览](.harness/project-overview.md)                | `.harness/project-overview.md`                                                                | 必选           | 必选           | 必选           | 必选           | 根据已有资料填写或补齐五节项目概览                               |
+| [开发规则](.harness/development-rules.md)               | `.harness/development-rules.md`                                                               | 按需           | 必选           | 按需           | 按需           | 记录项目特有的开发、设计或维护约定。软件项目链接共享软件开发规则 |
+| [技术基线](.harness/technology.md)                      | `.harness/technology.md`                                                                      | 按需           | 必选           | 按需           | 按需           | 需要记录运行环境、框架、构建、发布方式或工具链时                 |
+| [验证约定](.harness/verification.md)                    | `.harness/verification.md`                                                                    | 按需           | 必选           | 按需           | 按需           | 有检查命令、验收方式或证据要求时                                 |
+| [依赖许可](.harness/dependency-licenses.md)             | `.harness/dependency-licenses.md`                                                             | 按需           | 必选           | 按需           | 按需           | 记录依赖及素材的来源和许可。暂无时注明暂无                       |
+| [项目通用](.harness/modules/general.md)                 | `.harness/modules/general.md`                                                                 | 按需           | 必选           | 按需           | 按需           | 记录未归属模块或涉及全仓库的任务。暂无时注明暂无                 |
+| [模块文档](.harness/modules/module-template.md)         | `.harness/modules/module-template.md`（初始化），`.harness/modules/<模块名>.md`（实际模块）   | 按需           | 必选           | 按需           | 按需           | 按模块记录职责和任务。暂无明确模块时保留 module-template.md      |
+| [审阅记录](.harness/audits/audit-template.md)           | `.harness/audits/audit-template.md`（初始化），`.harness/audits/<日期>-<主题>.md`（实际审阅） | 按需           | 必选           | 按需           | 按需           | 记录专项盘点及证据。暂无审阅事项时保留 audit-template.md         |
+| [任务入口](.harness/tasks/README.md)                    | `.harness/tasks/README.md`                                                                    | 必选           | 必选           | 必选           | 必选           | 索引任务编号、模块、活动时段和交接                               |
+| [远期待办](.harness/tasks/pending-tasks.md)             | `.harness/tasks/pending-tasks.md`                                                             | 必选           | 必选           | 必选           | 必选           | 记录尚未展开的项目目标，暂无事项时注明暂无                       |
+| [时段文档](.harness/tasks/sessions/session-template.md) | `.harness/tasks/sessions/YYYY-MM-DD_序号.md`                                                  | 开启时段时必选 | 开启时段时必选 | 开启时段时必选 | 开启时段时必选 | 记录当前讨论与任务，收尾时留下完整交接                           |
+| [工时总表](.harness/tasks/time-log.md)                  | `.harness/tasks/time-log.md`                                                                  | 记录工时时必选 | 记录工时时必选 | 记录工时时必选 | 记录工时时必选 | 汇总各时段和工时，初始累计为零                                   |
 
 TianVue 的具体组件模块统一对应“模块文档”模板。有日期的审阅文件和时段快照分别对应“审阅记录”和“时段文档”。按目标项目创建同类文件，并从索引链接到实际路径。模板中的示例文件名、占位符和 TianVue 的具体任务均用于参考。
+
+## 软件项目如何选用
+
+1. **先接通入口。** 建立或更新 `AGENTS.md`、`.harness/project-overview.md` 和任务入口。在 `AGENTS.md` 中链接公共 Harness 和共享软件开发规则，写明本地读取位置、GitHub 回退方式及检查命令的执行目录。已有仓库优先复用现有约定、任务编号和历史时段。
+2. **维护软件项目必备文档。** 建立开发规则、技术基线和验证约定。在技术基线记录已采用的运行环境、框架、构建或发布方式，并链接清单、锁文件与配置。软件项目必须维护 `.harness/development-rules.md`，写明已经确认的目录、实现规范和决策关口，并引用共享软件开发规则。初始化时保留 `.harness/dependency-licenses.md`、`.harness/modules/general.md`、模块文档和审阅记录。暂无依赖许可或项目通用事项时，在对应文档注明「暂无」。暂无明确模块或审阅事项时，分别保留 `.harness/modules/module-template.md` 和 `.harness/audits/audit-template.md`，有实际内容时再建立具名文件。
+3. **从仓库配置填写验证。** 查阅 README、项目清单和工具配置，在验证文档写明实际可运行的命令、执行目录及通过条件。应用项目可参考 FWM 的业务验收和测试数据约定，组件库可参考 TianVue 的组件验证和构建产物范围。尚未配置的检查标记待确认。
+4. **走一遍接手流程。** 从 `AGENTS.md` 找到项目概览、适用规则、工作任务和验证命令，运行一项与任务相关的已配置检查，将实际结果记入时段，再确认接手者能从任务入口找到交接。
 
 ## 填写项目背景与目标
 

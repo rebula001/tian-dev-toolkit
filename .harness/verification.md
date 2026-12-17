@@ -17,4 +17,4 @@
 
 ## Skills
 
-按仓库 README 核对受影响的入口、平台配置和引用文件。涉及 Git 提交规则时，在[项目工程](modules/project.md)记录授权场景和验证结果，实际执行按 [Codex Git 提交 Skill](../codex-skills/git-commit/SKILL.md)。
+按仓库 README 核对受影响的入口、平台配置和引用文件。涉及 Git 提交规则时，在[项目通用](modules/general.md)记录授权场景和验证结果，实际执行按 [Codex Git 提交 Skill](../codex-skills/git-commit/SKILL.md)。

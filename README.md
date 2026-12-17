@@ -2,7 +2,7 @@
 
 本仓库维护可在不同项目中复用的 AI skills、工作流程、协作规则、指南和公共程序：
 
-项目缘起、痛点和目标见[项目背景与目标](.harness/project-overview.md)。
+项目缘起、痛点和目标见[项目概览](.harness/project-overview.md)。
 
 ## 项目 Harness 模板与共享资源
 
@@ -10,7 +10,7 @@ TDT 维护新项目可复用的 Harness 模板和参考资料。项目按实际�
 
 - [项目 Harness 模板库与使用说明](templates/harness/README.md)供 Agent 在新项目建立协作入口、项目文档和任务记录。
 - [公共 Harness 入口](shared-harness/README.md)集中列出工作时段流程、Markdown 规则和 Git 提交 Skill 的使用时机。
-- [项目背景与目标模板](templates/harness/.harness/project-overview.md)帮助各项目用统一结构说明项目缘起、痛点和目标。
+- [项目概览模板](templates/harness/.harness/project-overview.md)帮助各项目用统一结构说明项目缘起、痛点和目标。
 - [共享软件开发规则](rules/software-development.md)适用于应用、组件库等软件项目。[Markdown 书写规则](rules/markdown.md)适用于所有项目的 Harness。
 
 ## Skills、指南与公共程序
