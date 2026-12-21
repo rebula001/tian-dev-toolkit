@@ -2,6 +2,10 @@
 
 这套模板以 TianVue 的 Harness 为参考，覆盖产品、技术、开发规则、验证、许可、模块、审阅和工作时段。模板库可扩展，各项目按自身职责建立和维护 Harness。
 
+## Harness 结构总览
+
+![TDT Harness 结构图，展示项目模板、公共 Harness 与工作时段流程](../../shared-harness/assets/harness-overview-v1.svg)
+
 ## 给 Agent 的指令示例
 
 > 请先读取 Tian Dev Toolkit 的 `templates/harness/README.md`，再按说明为当前项目建立 Harness。先查阅现有项目资料，保留已经确认的规则和记录，并说明选用了哪些模板、哪些内容仍需确认。
