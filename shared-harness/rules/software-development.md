@@ -55,7 +55,7 @@
 
 ## SonarQube 代码质量检查
 
-本节适用于已配置 SonarQube 的项目；具体配置和命令见[SonarQube Cloud 指南](../guides/sonarqube-cloud.md)。
+本节适用于已配置 SonarQube 的项目；具体配置和命令见[SonarQube Cloud 指南](../../guides/sonarqube-cloud.md)。
 
 - 开发中由用户查看 SonarQube for IDE 的分析结果并反馈；助手逐项判断和处理，不把打开文件当作整个仓库的完整扫描，也不以 SonarQube 替代项目的类型检查、测试和人工验收。
 - 用户或助手将更新推送到 GitHub 的 `main` 后，遵循[标准工作流程的报告处理步骤](../workflows/work-session.md#推送-main-后的-sonarqube-报告处理)：提醒用户在 Cloud 完成分析后运行项目的 `sonarqube:report` 命令，随后由助手读取报告并处理问题。
@@ -101,4 +101,4 @@
 ```
 
 - 项目使用国际化时，在项目根目录通过 `.i18n.properties` 明确指定语言文件、源码扫描目录及默认语言；扫描整个配置的应用源码，排除 `tests/`、依赖、生成产物和翻译文件本身。公开或动态 key 可以配置保留范围。
-- 使用 [i18n 检查程序](../scripts/i18n-check/README.md)检查重复 key、语言 key 差异、空值和命名占位符差异；不同 key 的相同翻译值仅为可选提示。未发现源码引用不等于未使用，必须人工核对动态引用和公开接口，不自动删除。当前检查器不验证 `camelCase` 或分组归属，由开发与代码审查把关。
+- 使用 [i18n 检查程序](../../scripts/i18n-check/README.md)检查重复 key、语言 key 差异、空值和命名占位符差异；不同 key 的相同翻译值仅为可选提示。未发现源码引用不等于未使用，必须人工核对动态引用和公开接口，不自动删除。当前检查器不验证 `camelCase` 或分组归属，由开发与代码审查把关。

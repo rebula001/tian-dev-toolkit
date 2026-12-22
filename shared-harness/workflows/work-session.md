@@ -1,5 +1,11 @@
 # 标准工作流程
 
+## 工作流程总览
+
+![标准工作流程总览，展示时段循环、议题收尾、任务记录和协作规则](../assets/workflow-overview-v1.svg)
+
+[打开原图](../assets/workflow-overview-v1.svg)
+
 ## 工作时段概览
 
 ```mermaid
@@ -121,7 +127,7 @@ flowchart TD
 优先读取项目引用的本地 Tian Dev Toolkit 文件。所需文件在本地缺失或不可读时，优先使用 GitHub CLI 从 [Tian Dev Toolkit](https://github.com/rebula001/tian-dev-toolkit) 获取正文。CLI 不可用时可尝试已授权的 Git SSH 或 HTTPS 文件访问。仍无法取得文件时说明情况，询问可用来源，同时继续不依赖该文件的工作。用户指定版本时按指定版本读取。
 
 ```bash
-gh api -H 'Accept: application/vnd.github.raw+json' 'repos/rebula001/tian-dev-toolkit/contents/workflows/work-session.md?ref=main'
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/rebula001/tian-dev-toolkit/contents/shared-harness/workflows/work-session.md?ref=main'
 ```
 
 ## 跨仓库切换
@@ -155,7 +161,7 @@ gh api -H 'Accept: application/vnd.github.raw+json' 'repos/rebula001/tian-dev-to
 
 ### 推送 main 后的 SonarQube 报告处理
 
-项目配置了 SonarQube Cloud 自动分析和 `sonarqube:report` 时，按以下步骤处理。配置方法见 [SonarQube 指南](../guides/sonarqube-cloud.md)。
+项目配置了 SonarQube Cloud 自动分析和 `sonarqube:report` 时，按以下步骤处理。配置方法见 [SonarQube 指南](../../guides/sonarqube-cloud.md)。
 
 1. 推送到 `main` 后，提醒用户等 Cloud 完成分析，在对应项目运行 `npm run sonarqube:report`。
 2. 用户提供报告后，读取 `.sonarqube-report/report.json`，核对项目、报告完整性和对应提交。记录报告可用、过期、获取失败或提交无法确认等实际状态。

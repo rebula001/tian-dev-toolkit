@@ -4,7 +4,7 @@
 
 这个程序供多个项目复用，将 SonarQube Cloud **已经完成的项目分析**整理成项目本地 JSON，方便用户与 AI 助手按问题、热点和重复代码分步检查。它只读取 Cloud 数据，不触发扫描、不修改 Cloud 问题状态，也不会自动修复、提交或推送代码。
 
-报告是抓取时的快照。程序记录 Cloud 返回的分析时间和提交，但不会自动确认它是否对应 GitHub 上的最新提交；检查前必须核对项目和提交版本。指标无数据、报告过期或获取失败，都不能视为没有问题。整体工作流程见[推送 main 后的 SonarQube 报告处理](../../workflows/work-session.md#推送-main-后的-sonarqube-报告处理)。
+报告是抓取时的快照。程序记录 Cloud 返回的分析时间和提交，但不会自动确认它是否对应 GitHub 上的最新提交；检查前必须核对项目和提交版本。指标无数据、报告过期或获取失败，都不能视为没有问题。整体工作流程见[推送 main 后的 SonarQube 报告处理](../../shared-harness/workflows/work-session.md#推送-main-后的-sonarqube-报告处理)。
 
 ## 前提与配置
 
