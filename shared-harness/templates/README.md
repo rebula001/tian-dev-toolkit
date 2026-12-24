@@ -4,9 +4,9 @@
 
 ## Harness 结构总览
 
-![TDT Harness 结构图，展示项目模板、公共 Harness 与工作时段流程](../assets/harness-overview-v2.svg)
+![TDT Harness 结构图，展示项目模板、公共 Harness 与工作时段流程](../assets/harness-overview.zh.v2.svg)
 
-[打开原图](../assets/harness-overview-v2.svg)
+[打开原图](../assets/harness-overview.zh.v2.svg)
 
 ## 给 Agent 的指令示例
 

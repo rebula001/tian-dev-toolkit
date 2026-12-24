@@ -2,9 +2,9 @@
 
 ## 工作流程总览
 
-![标准工作流程总览，展示时段循环、议题收尾、任务记录和协作规则](../assets/workflow-overview-v1.svg)
+![标准工作流程总览，展示时段循环、议题收尾、任务记录和协作规则](../assets/workflow-overview.zh.v1.svg)
 
-[打开原图](../assets/workflow-overview-v1.svg)
+[打开原图](../assets/workflow-overview.zh.v1.svg)
 
 总览图供快速了解全局，具体执行以本文的步骤和规则为准。流程顺序、判断条件或交接结果变化时，同步更新受影响的图表。
 
