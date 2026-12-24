@@ -312,3 +312,46 @@ test('将动态键和无法推断调用按候选情况分类', () => {
   });
   assert.deepEqual(summary, { grouped: 2, ungrouped: 1, withCandidates: 1, withoutCandidates: 1 });
 });
+
+test('静态键检查覆盖 Vue 表达式和脚本，忽略动态调用、注释和其他对象的方法', async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'i18n-static-'));
+  try {
+    await mkdir(path.join(root, 'locales'));
+    await mkdir(path.join(root, 'shared'));
+    const config = 'locales=locales\nsources=.\ndefaultLocale=de\n';
+    await writeFile(path.join(root, '.i18n.properties'), config);
+    for (const language of ['de', 'en']) {
+      await writeFile(path.join(root, 'locales', `${language}.json`), '{"preview":{"title":"Title"}}');
+      await writeFile(path.join(root, 'shared', `${language}.json`), '{"layout":{"title":"Layout"}}');
+    }
+    const source = [
+      '<script setup>',
+      "// t('preview.comment')",
+      "const source = \"t('preview.sample')\";",
+      "const pattern = /t('preview.regex')/;",
+      "other.t('preview.other');",
+      "i18n.global.t('preview.titel');",
+      "t('layout.title');",
+      "t('preview.' + suffix);",
+      '</script>',
+      '<template>',
+      "  <!-- {{ t('preview.hidden') }} -->",
+      '  <span title="ordinary">{{ $t(\'preview.missing\') }}</span>',
+      '  <span :title="t(\'preview.missingAttribute\')">{{ t(\'preview.title\') }}</span>',
+      '</template>'
+    ].join('\n');
+    const file = path.join(root, 'Example.vue');
+    await writeFile(file, source);
+    assert.deepEqual((await inspect(root)).errors, []);
+    await writeFile(path.join(root, '.i18n.properties'), `${config}checkStaticKeys=true\nadditionalLocales=shared\n`);
+    const result = await inspect(root);
+    assert.deepEqual(result.errors, [
+      `${file}:6:1 静态翻译键未定义：preview.titel（词库：locales + shared）`,
+      `${file}:12:29 静态翻译键未定义：preview.missing（词库：locales + shared）`,
+      `${file}:13:17 静态翻译键未定义：preview.missingAttribute（词库：locales + shared）`
+    ]);
+    assert.throws(() => parseConfig(`${config}checkStaticKeys=sometimes\n`), /checkStaticKeys/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

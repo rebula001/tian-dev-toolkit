@@ -2,6 +2,7 @@
 import { readFile, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { findStaticReferences } from './i18n-static.mjs';
 import { findBoundOptionsCandidates, findImportedCandidates } from './i18n-finite.mjs';
 import { findDynamicReferences, matchesDynamicPattern, findMetadataCandidates, findReferenceCandidates, findReferenceMetadataField, findLiteralArrayCandidates } from './i18n-dynamic.mjs';
 
@@ -30,18 +31,20 @@ const excludedNames = new Set([
 // 解析项目配置；未知或重复配置应显式报错。
 export function parseConfig(text) {
   const values = {};
+  const keys = new Set(['locales', 'sources', 'defaultLocale', 'exclude', 'preserve', 'duplicateValues', 'checkStaticKeys', 'additionalLocales']);
   for (const [index, raw] of text.split(/\r?\n/).entries()) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
     const separator = line.indexOf('=');
     const key = line.slice(0, separator).trim();
-    if (separator < 0 || !['locales', 'sources', 'defaultLocale', 'exclude', 'preserve', 'duplicateValues'].includes(key))
+    if (separator < 0 || !keys.has(key))
       throw new Error(`配置第 ${index + 1} 行无效`);
     if (Object.hasOwn(values, key)) throw new Error(`配置项重复：${key}`);
     values[key] = line.slice(separator + 1).trim();
   }
   for (const key of ['locales', 'sources', 'defaultLocale']) if (!values[key]) throw new Error(`缺少配置项：${key}`);
   if (values.duplicateValues && !['true', 'false'].includes(values.duplicateValues)) throw new Error('duplicateValues 必须为 true 或 false');
+  if (values.checkStaticKeys && !['true', 'false'].includes(values.checkStaticKeys)) throw new Error('checkStaticKeys 必须为 true 或 false');
   const list = (value) =>
     value
       ? value
@@ -55,7 +58,9 @@ export function parseConfig(text) {
     defaultLocale: values.defaultLocale,
     exclude: list(values.exclude),
     preserve: list(values.preserve),
-    duplicateValues: values.duplicateValues === 'true'
+    duplicateValues: values.duplicateValues === 'true',
+    checkStaticKeys: values.checkStaticKeys === 'true',
+    additionalLocales: list(values.additionalLocales)
   };
 }
 
@@ -210,6 +215,25 @@ function compareLocales(locales, defaultLocale, checkValues, errors) {
   return duplicateValues;
 }
 
+// 合并运行时共用的词库，仅将所有词库都未定义的静态键报告为错误。
+async function checkStaticReferences(root, config, sources, locales, errors) {
+  const keys = new Set([...locales.values()].flatMap((messages) => [...messages.keys()]));
+  for (const directory of config.additionalLocales) {
+    const localeDir = await projectPath(root, directory);
+    const files = (await readdir(localeDir)).filter((file) => file.endsWith('.json'));
+    if (!files.length) throw new Error(`附加词库未找到 JSON 翻译：${directory}`);
+    const additional = await readLocales(localeDir, files);
+    for (const locale of additional.locales.values()) for (const key of locale.keys()) keys.add(key);
+  }
+
+  const catalogues = [config.locales, ...config.additionalLocales].join(' + ');
+  for (const source of sources) {
+    for (const { key, file, line, column } of findStaticReferences(source.text, source.file)) {
+      if (!keys.has(key)) errors.push(`${formatLocation(root, file, line)}:${column} 静态翻译键未定义：${key}（词库：${catalogues}）`);
+    }
+  }
+}
+
 // 并行扫描项目配置的目录并去重。
 async function collectSources(root, config, excluded) {
   const groups = await Promise.all(
@@ -244,6 +268,7 @@ export async function inspect(project) {
     item.replaceAll('\\', '/').replace(/^\.\//, '').replace(/\/$/, '')
   );
   const sources = await collectSources(root, config, excluded);
+  if (config.checkStaticKeys) await checkStaticReferences(root, config, sources, locales, errors);
   const content = sources.map((source) => source.text).join('\n');
   const references = sources.map((source) => findDynamicReferences(source.text, source.file));
   const patterns = references.flatMap((reference) => reference.patterns);
